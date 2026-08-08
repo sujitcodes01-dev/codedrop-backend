@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
 import java.time.Duration;
@@ -94,6 +95,7 @@ public class CodeServiceImpl implements CodeService {
      * Runs approximately every 5 minutes and permanently removes
      * any code snippet whose expiration timestamp has already passed.
      */
+    @Transactional
     @Scheduled(fixedRate = 300_000)
     public void cleanupExpiredCodes() {
         Instant now = Instant.now();
